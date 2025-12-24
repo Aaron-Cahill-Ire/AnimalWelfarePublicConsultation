@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Custom CSS Variables
+ * 
+ * These define our design tokens - colors, typography, spacing, etc.
+ * Using CSS variables allows easy theming and consistency.
+ * 
+ * UPDATED: Warmer, more accessible palette that feels like a friendly
+ * government service rather than an activist campaign. Teal/slate base
+ * with warm amber accents creates trust and approachability.
+ */
+:root {
+  /* Primary Colors - Warm teal (trustworthy, accessible) */
+  --color-primary: #0D7377;
+  --color-primary-dark: #065A5C;
+  --color-primary-light: #14919B;
+  --color-primary-pale: #B8E0E2;
+  
+  /* Accent Colors - Warm amber (friendly, approachable) */
+  --color-accent: #E8DDD4;
+  --color-accent-warm: #D4915A;
+  --color-accent-highlight: #F4A261;
+  
+  /* Neutral Colors - Warm grays */
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text: #2D3748;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #718096;
+  --color-border: #E2E8F0;
+  --color-border-light: #EDF2F7;
+  
+  /* Message Bubbles - Softer, warmer */
+  --color-user-bubble: #0D7377;
+  --color-user-text: #FFFFFF;
+  --color-bot-bubble: #F5F3F0;
+  --color-bot-text: #2D3748;
+  
+  /* Chips - Softer, more clickable feel */
+  --color-chip-bg: #F0F7F7;
+  --color-chip-border: #A8D5D8;
+  --color-chip-text: #065A5C;
+  --color-chip-hover: #D9EFEF;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  
+  /* Typography - Friendly, readable */
+  --font-primary: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/**
+ * Base Styles
+ */
+html {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * Custom Scrollbar
+ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/**
+ * Focus Styles for Accessibility
+ */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/**
+ * Animations
+ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/**
+ * Utility Classes
+ */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/**
+ * Background Pattern (subtle, warm)
+ */
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(13, 115, 119, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(212, 145, 90, 0.02) 0%, transparent 50%);
+}
+
